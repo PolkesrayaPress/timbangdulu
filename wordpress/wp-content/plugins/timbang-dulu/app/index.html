@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#144734">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Periksa biaya satu atau dua tawaran pinjaman dengan hasil usaha Anda. Periksa juga jadwal uang masuk dan pembayaran bila diperlukan.">
+  <title>TIMBANG DULU — Periksa biaya tawaran pinjaman</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css?tdv=2.7.0">
+  <script src="./app.js?tdv=2.7.0" defer></script>
+  <script src="./pwa.js?tdv=2.7.0" defer></script>
+  <script>document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.body.dataset.appReady==='true')return;var status=document.getElementById('modeStatus');if(status)status.textContent='Aplikasi belum siap. Muat ulang halaman saat terhubung ke internet.';},3000)},{once:true});</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◉</span><span>TIMBANG DULU</span></div>
+      <div class="header-meta"><span class="tag">Sawit · padi · karet · nelayan</span><span class="tag subtle" id="connection-status" role="status">Siap digunakan</span><button type="button" id="textSizeToggle" class="text-size-button" aria-pressed="false">Perbesar teks</button><button type="button" id="installApp" class="install-button" hidden>Pasang aplikasi</button></div>
+    </header>
+    <div id="pwaUpdate" class="pwa-update" role="status" aria-live="polite" hidden><div><strong>Pembaruan TIMBANG DULU siap</strong><span>Muat versi baru saat isian Anda sudah disimpan atau dicetak.</span></div><div class="pwa-update-actions"><button type="button" id="applyUpdate">Muat versi baru</button><button type="button" id="laterUpdate" class="secondary">Nanti</button></div></div>
+    <div class="lab-warning" role="note">Profil padi, karet, dan nelayan belum diuji bersama pengguna di lapangan. Periksa kembali semua angka dan asumsi.</div>
+
+    <main>
+      <nav class="mode-picker" aria-label="Pilih cara penggunaan">
+        <button type="button" id="quickMode" aria-pressed="true">Mode cepat</button>
+        <button type="button" id="labMode" class="secondary" aria-pressed="false">Analisis lanjutan</button>
+        <span id="modeStatus" role="status">Menyiapkan perhitungan…</span>
+      </nav>
+      <section class="number-source" aria-labelledby="number-source-title">
+        <div><h2 id="number-source-title">Angka mana yang ingin Anda gunakan?</h2><p id="numberSourceStatus" role="status">Simulasi contoh: harga penetapan mitra swadaya September 2026 dan dua tawaran rekaan. Hasil ini bukan perbandingan tawaran Anda.</p></div>
+        <div class="number-source-actions"><button type="button" id="sampleNumbers" aria-pressed="true">Coba contoh</button><button type="button" id="ownNumbers" class="secondary" aria-pressed="false">Pakai angka saya</button></div>
+      </section>
+      <div class="guide-launch" id="guideLaunch"><button type="button" id="startGuide" class="secondary">Isi dengan panduan langkah demi langkah</button><span>Tiga tahap singkat untuk memeriksa satu atau dua tawaran. Isian tetap ada saat panduan ditutup.</span></div>
+      <section class="quick-help" id="quickHelp" aria-labelledby="quickHelpTitle">
+        <h2 id="quickHelpTitle">Butuh petunjuk singkat?</h2>
+        <p>Untuk mulai mengisi satu tawaran atau cicilan berubah, angka contoh akan dikosongkan. Simpanan di browser tidak ikut diubah.</p>
+        <div class="quick-help-actions"><button type="button" id="helpOne" class="secondary">Saya punya satu tawaran</button><button type="button" id="helpVariable" class="secondary">Cicilan saya berubah</button><button type="button" id="helpPrint" class="secondary">Saya ingin mencetak hasil</button></div>
+        <p id="quickHelpStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section class="guide-bar" id="guideBar" aria-labelledby="guideStepTitle" hidden>
+        <div class="guide-progress"><span id="guideStepCount">Langkah 1 dari 3</span><h2 id="guideStepTitle">Isi usaha dan nilai jual</h2><p id="guideStepHint">Pilih jenis usaha, lalu tulis harga atau nilai jual yang Anda terima.</p></div>
+        <p id="guideMessage" role="status" aria-live="polite"></p>
+        <div class="guide-actions"><button type="button" id="guideBack" class="secondary" hidden>Kembali</button><button type="button" id="guideNext">Lanjut</button><button type="button" id="guideExit" class="quiet">Lihat semua isian</button></div>
+      </section>
+      <section class="intro" aria-labelledby="app-title">
+        <div><p class="eyebrow" id="modeEyebrow">SAWIT</p><h1 id="app-title">Bandingkan biaya dua tawaran dalam kilogram hasil sawit.</h1><p id="modeIntro">Masukkan harga jual dan rincian tertulis dua tawaran. Semua hitungan berlangsung di perangkat ini.</p></div>
+        <div class="intro-note"><strong id="introWarning">Angka awal sawit hanya contoh.</strong><span id="profileIntro">Kilogram setara berasal dari nilai jual kotor, bukan laba.</span></div>
+      </section>
+
+      <div class="workspace">
+        <div class="inputs">
+          <section class="card" aria-labelledby="harvest-heading">
+            <div class="card-head"><span class="step">01</span><div><h2 id="harvest-heading">Jenis usaha dan nilai jual</h2><p>Pilih usaha Anda, lalu isi harga atau nilai jual yang benar-benar diterima.</p></div></div>
+            <div class="field profile-field"><label for="profile">Jenis usaha</label><select id="profile" data-field="profile"><option value="sawit">Sawit</option><option value="padi">Padi</option><option value="karet">Karet</option><option value="nelayan">Nelayan</option></select><small id="profileNote">Setara nilai jual kotor TBS, bukan laba.</small></div>
+            <div class="price-examples" id="sawitExamples"><strong>Contoh harga sawit untuk simulasi</strong><div class="price-example-actions"><button type="button" id="exampleMitra" class="secondary" aria-pressed="true">Mitra swadaya · Sep 2026 · Rp3.428</button><button type="button" id="examplePetani" class="secondary" aria-pressed="false">Petani swadaya · Okt 2026 · Rp3.085</button></div><small>Keduanya berbeda kelompok dan periode. Pilih “Pakai angka saya” untuk memakai harga pada nota penjualan Anda.</small></div>
+            <div class="field-grid two">
+              <div class="field"><label for="price" id="priceLabel">Harga sawit yang diterima, Rp/kg</label><input id="price" data-field="price" inputmode="decimal" autocomplete="off" value="3.428" aria-describedby="price-hint"><small id="price-hint">Angka awal hanya contoh. Tulis 3428 atau 3.428,13.</small></div>
+              <div class="field"><label for="lowPrice" id="lowPriceLabel">Jika harga sawit turun, Rp/kg (opsional)</label><input id="lowPrice" data-field="lowPrice" inputmode="decimal" autocomplete="off" value="2.500"><small>Boleh kosong. Isi hanya jika ingin melihat contoh saat nilai jual turun.</small></div>
+            </div>
+            <p class="price-provenance" id="priceProvenance" role="status" aria-live="polite">Contoh Rp3.428/kg dibulatkan dari harga penetapan mitra swadaya Kalimantan Tengah, 16–30 September 2026. Bukan harga transaksi semua petani atau harga hari ini. <a id="priceSourceLink" href="https://kalimantan.infosawit.com/2026/10/09/harga-tbs-sawit-kalteng-turun-pelemahan-cpo-dan-kernel-tekan-pendapatan-pekebun/" target="_blank" rel="noopener noreferrer">Baca laporan InfoSAWIT</a></p>
+            <details class="source-note" id="sawitSource"><summary>Asal dan batas dua contoh harga sawit</summary><p><strong>Mitra swadaya:</strong> Rp3.428,13/kg untuk komposisi buah 100% tenera, dari penetapan Kalimantan Tengah periode 16–30 September 2026 yang dilaporkan <a href="https://kalimantan.infosawit.com/2026/10/09/harga-tbs-sawit-kalteng-turun-pelemahan-cpo-dan-kernel-tekan-pendapatan-pekebun/" target="_blank" rel="noopener noreferrer">InfoSAWIT</a>. Aplikasi membulatkannya menjadi Rp3.428/kg.</p><p><strong>Petani swadaya:</strong> Rp3.085/kg untuk Kalimantan Tengah pada pemeringkatan 5–11 Oktober 2026 yang dikutip <a href="https://www.sawitsetara.co/artikel/Harga%20TBS/harga-tbs-sawit-nasional-5-11-oktober-2026-rata-rata-plasma-rp3-527-per-kg" target="_blank" rel="noopener noreferrer">SawitSetara</a> dari APKASINDO. Dokumen ranking asli belum tersedia untuk diperiksa secara terpisah.</p><p>Kelompok, periode, dan jenis sumbernya berbeda. Selisih kedua angka tidak menunjukkan perubahan harga dari waktu ke waktu. Keduanya hanya contoh simulasi; harga yang diterima setiap petani bisa berbeda. Untuk data penetapan, periksa juga <a href="https://sipasbun.ditjenbun.pertanian.go.id/harga-tbs/report-provinsi" target="_blank" rel="noopener noreferrer">SIPASBUN Kementerian Pertanian</a> saat online.</p></details>
+            <details class="source-note" id="otherCommoditySource" hidden><summary>Sumber pembanding untuk usaha ini</summary><div id="padiSource" hidden><p>Untuk padi, catat harga dan jumlah dengan mutu yang sama, misalnya gabah kering panen (GKP). <a href="https://panelharga.badanpangan.go.id/" target="_blank" rel="noopener noreferrer">Panel Harga Pangan Bapanas</a> dapat dipakai sebagai pembanding harga produsen jika datanya tersedia. <a href="https://badanpangan.go.id/blog/post/pemerintah-rilis-inpres-nomor-4-tahun-2026-perkokoh-baluwarti-cadangan-beras-pemerintah" target="_blank" rel="noopener noreferrer">HPP GKP Rp6.500/kg</a> adalah acuan kebijakan pembelian pemerintah, bukan harga jual setiap petani. Masukkan harga pada nota Anda untuk menghitung.</p></div><div id="karetSource" hidden><p>Untuk karet, gunakan harga sesuai bentuk bokar dan kadar karet kering yang benar-benar Anda jual. <a href="https://sipasbun.ditjenbun.pertanian.go.id/harga-karet/report" target="_blank" rel="noopener noreferrer">Laporan harga karet UPPB SIPASBUN</a> dapat menjadi pembanding wilayah dan mutu, bukan pengganti harga transaksi Anda.</p></div><div id="nelayanSource" hidden><p>Untuk nelayan, masukkan nilai jual <strong>seluruh tangkapan dalam satu perjalanan</strong>. <a href="https://pipp.kkp.go.id/" target="_blank" rel="noopener noreferrer">PIPP Kementerian Kelautan dan Perikanan</a> menampilkan harga rata-rata per jenis ikan dan pelabuhan. Harga satu jenis ikan tidak sama dengan nilai seluruh perjalanan Anda.</p></div></details>
+          </section>
+
+          <section class="card" aria-labelledby="offers-heading">
+            <div class="card-head"><span class="step">02</span><div><h2 id="offers-heading">Periksa tawaran pinjaman</h2><p>Mulai dari satu tawaran. Tambahkan tawaran kedua bila ingin membandingkan.</p></div></div>
+            <div class="field offer-count-field"><label for="offerCount">Berapa tawaran yang ingin diperiksa?</label><select id="offerCount" data-field="offerCount"><option value="one">Satu tawaran</option><option value="two" selected>Dua tawaran</option></select><small>Angka tawaran B tetap tersimpan saat Anda memilih satu tawaran.</small></div>
+            <details class="offer-guide"><summary>Di mana mencari angka pada dokumen tawaran?</summary><ol><li><strong>Uang yang diterima:</strong> jumlah yang benar-benar masuk ke tangan atau rekening setelah potongan awal.</li><li><strong>Seluruh pembayaran:</strong> salin total dari dokumen. Jika hanya ada cicilan yang sama besar tiap bulan, pilih “Cicilan tetap per bulan”. Jika berubah, pilih “Cicilan berbeda tiap bulan”.</li><li><strong>Biaya lain:</strong> biaya wajib yang belum termasuk dalam total pembayaran. Jangan tambahkan lagi biaya yang sudah dipotong dari uang diterima.</li><li><strong>Lama dan cara membayar:</strong> salin jumlah bulan, besar cicilan, tanggal pembayaran, serta pelunasan akhir bila ada.</li></ol><p>Contoh cicilan tetap: 6 kali Rp700.000 = Rp4.200.000. Untuk cicilan berbeda, isi setiap bulan dengan angka dari jadwal tertulis; tulis 0 bila bulan itu tidak ada pembayaran.</p></details>
+            <div class="offer-grid">
+              <fieldset class="offer-card" data-offer="a"><legend>Tawaran A</legend>
+                <div class="field"><label for="aName">Nama untuk catatan</label><input id="aName" data-field="aName" value="Tawaran A (simulasi)" autocomplete="off"></div>
+                <div class="field"><label for="aReceived">Uang yang benar-benar diterima, Rp</label><input id="aReceived" data-field="aReceived" inputmode="numeric" value="3.000.000"><small>Jumlah setelah potongan awal.</small></div>
+                <div class="field"><label for="aTotalMethod">Angka pembayaran yang tersedia</label><select id="aTotalMethod" data-field="aTotalMethod"><option value="total">Total seluruh pembayaran</option><option value="cicilan">Cicilan tetap per bulan</option><option value="jadwal">Cicilan berbeda tiap bulan</option></select></div>
+                <div class="field total-field"><label for="aTotal">Total seluruh pembayaran, Rp</label><input id="aTotal" data-field="aTotal" inputmode="numeric" value="4.200.000"><small>Jumlah semua angsuran atau pelunasan dari jadwal tertulis.</small></div>
+                <div class="field installment-field"><label for="aInstallment">Cicilan tetap tiap bulan, Rp</label><input id="aInstallment" data-field="aInstallment" inputmode="numeric" value=""><small>Hanya untuk cicilan yang sama besar setiap bulan, tanpa pelunasan akhir tambahan.</small><output id="aDerivedTotal" class="derived-total"></output></div>
+                <div class="field payment-schedule-field" hidden><strong>Cicilan tiap bulan, Rp</strong><small>Salin dari jadwal tertulis. Isi 0 jika tidak ada pembayaran pada bulan itu.</small><div id="aPaymentEditor" class="payment-editor"></div><label for="aBalloon">Pelunasan akhir tambahan, Rp</label><input id="aBalloon" data-field="aBalloon" inputmode="numeric" value="0"><small>Isi 0 bila tidak ada. Jangan tulis jumlah ini lagi pada cicilan bulan terakhir.</small><output id="aScheduleTotal" class="derived-total"></output></div>
+                <div class="field"><label for="aExtra">Biaya lain di luar total, Rp</label><input id="aExtra" data-field="aExtra" inputmode="numeric" value="0"><small>Isi 0 jika tidak ada. Jangan tambahkan biaya yang sudah dipotong dari uang diterima.</small></div>
+                <div class="field-row"><div class="field"><label for="aMonths">Lama (bulan)</label><input id="aMonths" data-field="aMonths" inputmode="numeric" value="6"></div><div class="field"><label for="aPattern">Cara membayar</label><select id="aPattern" data-field="aPattern"><option value="akhir">Lunas di akhir</option><option value="bulanan">Angsuran bulanan</option><option value="lain">Lainnya / belum jelas</option></select></div></div>
+              </fieldset>
+              <fieldset class="offer-card" data-offer="b"><legend>Tawaran B</legend>
+                <div class="field"><label for="bName">Nama untuk catatan</label><input id="bName" data-field="bName" value="Tawaran B (simulasi)" autocomplete="off"></div>
+                <div class="field"><label for="bReceived">Uang yang benar-benar diterima, Rp</label><input id="bReceived" data-field="bReceived" inputmode="numeric" value="3.000.000"><small>Jumlah setelah potongan awal.</small></div>
+                <div class="field"><label for="bTotalMethod">Angka pembayaran yang tersedia</label><select id="bTotalMethod" data-field="bTotalMethod"><option value="total">Total seluruh pembayaran</option><option value="cicilan">Cicilan tetap per bulan</option><option value="jadwal">Cicilan berbeda tiap bulan</option></select></div>
+                <div class="field total-field"><label for="bTotal">Total seluruh pembayaran, Rp</label><input id="bTotal" data-field="bTotal" inputmode="numeric" value="3.090.000"><small>Jumlah semua angsuran atau pelunasan dari jadwal tertulis.</small></div>
+                <div class="field installment-field"><label for="bInstallment">Cicilan tetap tiap bulan, Rp</label><input id="bInstallment" data-field="bInstallment" inputmode="numeric" value=""><small>Hanya untuk cicilan yang sama besar setiap bulan, tanpa pelunasan akhir tambahan.</small><output id="bDerivedTotal" class="derived-total"></output></div>
+                <div class="field payment-schedule-field" hidden><strong>Cicilan tiap bulan, Rp</strong><small>Salin dari jadwal tertulis. Isi 0 jika tidak ada pembayaran pada bulan itu.</small><div id="bPaymentEditor" class="payment-editor"></div><label for="bBalloon">Pelunasan akhir tambahan, Rp</label><input id="bBalloon" data-field="bBalloon" inputmode="numeric" value="0"><small>Isi 0 bila tidak ada. Jangan tulis jumlah ini lagi pada cicilan bulan terakhir.</small><output id="bScheduleTotal" class="derived-total"></output></div>
+                <div class="field"><label for="bExtra">Biaya lain di luar total, Rp</label><input id="bExtra" data-field="bExtra" inputmode="numeric" value="0"><small>Isi 0 jika tidak ada. Jangan tambahkan biaya yang sudah dipotong dari uang diterima.</small></div>
+                <div class="field-row"><div class="field"><label for="bMonths">Lama (bulan)</label><input id="bMonths" data-field="bMonths" inputmode="numeric" value="6"></div><div class="field"><label for="bPattern">Cara membayar</label><select id="bPattern" data-field="bPattern"><option value="akhir">Lunas di akhir</option><option value="bulanan">Angsuran bulanan</option><option value="lain">Lainnya / belum jelas</option></select></div></div>
+              </fieldset>
+            </div>
+            <fieldset class="document-check"><legend>Sudah tertulis dalam tawaran?</legend><p>Centang setelah membaca dokumennya. Centang ini membantu membuat daftar pertanyaan; hasil hitungan tidak berubah.</p><div class="document-check-grid"><div><strong>Tawaran A</strong><label><input id="aNetConfirmed" type="checkbox" data-check> Uang bersih yang diterima tertulis</label><label><input id="aFeesConfirmed" type="checkbox" data-check> Semua biaya dan potongan dijelaskan</label><label><input id="aScheduleConfirmed" type="checkbox" data-check> Jumlah dan tanggal pembayaran tertulis</label><label><input id="aTermsConfirmed" type="checkbox" data-check> Denda, jaminan, dan pelunasan awal dijelaskan atau tertulis tidak ada</label></div><div class="offer-b"><strong>Tawaran B</strong><label><input id="bNetConfirmed" type="checkbox" data-check> Uang bersih yang diterima tertulis</label><label><input id="bFeesConfirmed" type="checkbox" data-check> Semua biaya dan potongan dijelaskan</label><label><input id="bScheduleConfirmed" type="checkbox" data-check> Jumlah dan tanggal pembayaran tertulis</label><label><input id="bTermsConfirmed" type="checkbox" data-check> Denda, jaminan, dan pelunasan awal dijelaskan atau tertulis tidak ada</label></div></div></fieldset>
+            <div class="document-map"><h3>Jika belum ada dalam dokumen, tanyakan</h3><p>Daftar pertanyaan di hasil akan menyesuaikan centang di atas. Jawaban tertulis dari penyedia tetap perlu Anda periksa sendiri.</p></div>
+          </section>
+
+          <section class="card" aria-labelledby="scenario-heading">
+            <div class="card-head"><span class="step">03</span><div><h2 id="scenario-heading">Perkiraan uang tersisa</h2><p>Opsional. Perkiraan sederhana ini berlaku bila pinjaman lunas pada akhir periode yang diisi.</p></div></div>
+            <div class="field-grid three">
+              <div class="field"><label for="harvestKg" id="quantityLabel">Perkiraan panen, kg</label><input id="harvestKg" data-field="harvestKg" inputmode="decimal" placeholder="Contoh 1.500"></div>
+              <div class="field"><label for="harvestMonths">Periode perhitungan, bulan</label><input id="harvestMonths" data-field="harvestMonths" inputmode="numeric" value="6"></div>
+              <div class="field"><label for="productionCost" id="costLabel">Biaya usaha selama periode, Rp</label><input id="productionCost" data-field="productionCost" inputmode="numeric" value="0"></div>
+              <div class="field"><label for="householdCost">Kebutuhan rumah tangga selama periode, Rp</label><input id="householdCost" data-field="householdCost" inputmode="numeric" value="0"></div>
+            </div>
+            <p class="field-footnote">Perkiraan ini belum menghitung utang lain, perubahan hasil, biaya tak terduga, atau uang yang sudah tersedia. Angka sisa bukan penilaian kelayakan pinjaman.</p>
+          </section>
+          <section class="card advanced-card" aria-labelledby="schedule-heading">
+            <div class="card-head"><span class="step">04</span><div><h2 id="schedule-heading">Jadwal uang masuk dan pembayaran</h2><p>Periksa apakah uang diperkirakan tersedia saat pembayaran harus dilakukan.</p></div></div>
+            <details class="schedule-details" id="scheduleDetails"><summary>Isi jadwal bulanan (opsional)</summary>
+              <p>Isi jumlah hasil setiap bulan, termasuk <strong>0</strong> bila tidak ada penjualan. Jumlah hasil dan biaya bulanan harus cocok dengan total pada langkah 03. Semua angka di bawah ini adalah perkiraan yang Anda masukkan.</p>
+              <div class="field-grid two schedule-options">
+                <div class="field"><label for="openingCash">Uang tersedia di awal, Rp</label><input id="openingCash" data-field="openingCash" inputmode="numeric" value="0"><small>Uang yang masih tersedia setelah dana pinjaman digunakan. Jangan masukkan dana yang sudah dipakai atau biaya yang sudah dipotong.</small></div>
+                <div class="field"><label for="costMode">Pembagian biaya usaha dan rumah tangga</label><select id="costMode" data-field="costMode"><option value="rata">Rata per bulan (asumsi)</option><option value="rinci">Isi biaya setiap bulan</option></select></div>
+                <div class="field"><label for="calendarMode">Cara melihat waktu transaksi</label><select id="calendarMode" data-field="calendarMode"><option value="bulanan">Saldo akhir bulan</option><option value="bertanggal">Saldo setiap tanggal transaksi</option></select><small>Pilihan kedua memerlukan tanggal hasil masuk, biaya keluar, dan pembayaran.</small></div>
+                <div class="field"><label for="startMonth">Bulan pertama jadwal</label><input id="startMonth" data-field="startMonth" type="month"><small>Wajib jika memakai mode bertanggal. Tanggal tidak mengubah jadwal perjanjian.</small></div>
+              </div>
+              <div class="schedule-fees" aria-label="Waktu biaya lain dibayar"><div class="field"><label for="aFeeMonth">Biaya lain A dibayar</label><select id="aFeeMonth" data-field="aFeeMonth"><option value="">Pilih bila ada biaya</option><option value="0">Sebelum bulan 1</option></select></div><div class="field"><label for="aFeeDay">Tanggal bayar biaya A</label><input id="aFeeDay" data-field="aFeeDay" inputmode="numeric" placeholder="1–31"><small>Isi bila biaya dibayar pada bulan 1–12 dalam pilihan bertanggal.</small></div><div class="field offer-b"><label for="bFeeMonth">Biaya lain B dibayar</label><select id="bFeeMonth" data-field="bFeeMonth"><option value="">Pilih bila ada biaya</option><option value="0">Sebelum bulan 1</option></select></div><div class="field offer-b"><label for="bFeeDay">Tanggal bayar biaya B</label><input id="bFeeDay" data-field="bFeeDay" inputmode="numeric" placeholder="1–31"><small>Isi bila biaya dibayar pada bulan 1–12 dalam pilihan bertanggal.</small></div></div>
+              <div class="schedule-presets"><button type="button" id="spreadEvenly" class="secondary">Contoh: hasil merata</button><button type="button" id="allAtEnd" class="secondary">Contoh: hasil di akhir</button><button type="button" id="fillCostEvenly" class="secondary">Contoh: biaya merata</button></div>
+              <p class="schedule-hint">Kolom pembayaran otomatis terisi untuk pelunasan di akhir dan cicilan tetap. Untuk angsuran yang berubah atau pola lain, salin pembayaran dari jadwal tertulis. Biaya terpisah dicatat pada waktu bayar yang dipilih di atas; jangan memasukkannya lagi ke kolom angsuran.</p>
+              <div id="scheduleEditor" class="schedule-editor" aria-live="polite"></div>
+              <div id="scheduleResults" class="schedule-results" aria-live="polite"></div>
+              <p class="schedule-hint">Pilihan bulanan menunjukkan uang tersisa pada akhir bulan. Pilihan bertanggal menunjukkan sisa setelah transaksi pada tanggal yang sama; urutan transaksi dalam satu hari dan utang lain belum dihitung. Angka negatif berarti jadwal perlu diperiksa, bukan putusan kelayakan pinjaman.</p>
+            </details>
+            <div id="simpleCalendar" class="simple-calendar" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <aside class="outputs" aria-labelledby="result-heading">
+          <div class="results-card">
+            <div class="result-top"><p class="eyebrow">HASIL LANGSUNG</p><h2 id="result-heading">Biaya dalam satuan hasil usaha</h2><p id="result-status" aria-live="polite">Menghitung…</p></div>
+            <div id="errors" class="errors" role="alert" aria-live="polite" hidden></div>
+            <div id="plainSummary" class="plain-summary" aria-live="polite"></div>
+            <div id="results" aria-live="polite"></div>
+            <details class="calculation-details" id="calculationDetails" hidden><summary>Dari mana hasil ini?</summary><div id="calculationExplanation"></div></details>
+            <div id="comparison"></div>
+            <div id="questions" aria-live="polite"></div>
+            <div id="cashflow"></div>
+            <div class="result-actions"><button type="button" id="recalculate">Hitung ulang</button><button type="button" id="print">Cetak / simpan PDF</button></div>
+          </div>
+          <div class="support-card"><h3>Sebelum memilih tawaran</h3><ol><li>Minta rincian biaya dan jadwal bayar tertulis.</li><li>Periksa status penyedia secara manual. Saat online, coba <a href="https://find.ojk.go.id/Home" target="_blank" rel="noopener noreferrer">FIND OJK</a>; jika tidak terbuka, hubungi <a href="https://ojk.go.id/id/berita-dan-kegiatan/publikasi/Pages/Jadwal-Operasional-Kontak-157.aspx" target="_blank" rel="noopener noreferrer">Kontak OJK 157</a> melalui <a href="tel:157">telepon 157</a>.</li><li>Tanyakan biaya yang belum jelas dan pertimbangkan kemampuan membayar jika hasil atau nilai jual turun.</li></ol><p><a href="https://ojk.go.id/id/regulasi/Pages/Pelindungan-Konsumen-dan-Masyarakat-di-Sektor-Jasa-Keuangan.aspx" target="_blank" rel="noopener noreferrer">Baca POJK 22/2023 tentang pelindungan konsumen di situs OJK</a> saat terhubung ke internet. Tautan ini adalah rujukan bacaan, bukan tanda bahwa OJK mengesahkan aplikasi.</p><p>Aplikasi ini tidak memeriksa izin secara otomatis, menawarkan pinjaman, menilai kelayakan, atau memilihkan penyedia. Profil selain sawit belum diuji di lapangan.</p><details class="install-help" id="installHelp"><summary>Memasang aplikasi di ponsel</summary><p>Android: buka di Chrome dan pilih tombol pemasangan bila tersedia. iPhone/iPad: buka di Safari, tekan Bagikan, lalu pilih “Tambahkan ke Layar Utama”. Buka aplikasi sekali saat terhubung ke internet sebelum mencobanya tanpa internet.</p></details></div>
+        </aside>
+      </div>
+
+      <section class="actions-section"><div><h2>Simpan isian Anda</h2><p>Simpan di browser ini atau unduh berkas untuk dibuka di perangkat lain. Berkas tersebut memuat angka tawaran Anda; simpan di tempat pribadi. Isian tidak dikirim ke server TIMBANG DULU.</p></div><div class="draft-actions"><button type="button" id="saveDraft" class="secondary">Simpan di browser</button><button type="button" id="loadDraft" class="secondary">Buka simpanan</button><button type="button" id="exportDraft" class="secondary">Unduh isian</button><button type="button" id="chooseImport" class="secondary">Buka berkas isian</button><input type="file" id="importFile" accept=".json,application/json" hidden aria-label="Pilih berkas isian TIMBANG DULU"><button type="button" id="deleteDraft" class="quiet">Hapus simpanan</button><button type="button" id="reset" class="quiet">Pulihkan contoh</button></div><p id="draft-status" role="status" aria-live="polite"></p></section>
+      <section class="legacy-import" id="legacyImport" hidden><div><h2>Buka simpanan dari aplikasi lama</h2><p>Browser ini memiliki isian dari versi lama. Jika dibuka, isian yang sedang tampil akan diganti. Simpanan lama tetap ada dan isian baru belum disimpan.</p></div><div class="legacy-controls"><label for="legacySource">Aplikasi asal</label><select id="legacySource"></select><button type="button" id="importLegacy" class="secondary">Buka isian lama</button></div><p id="legacyStatus" role="status" aria-live="polite"></p></section>
+
+      <section class="print-sheet" id="printSheet" aria-label="Lembar Terang untuk dicetak"><h2>LEMBAR TERANG</h2><p id="sheetProfileStatus">TIMBANG DULU · SAWIT</p><p id="sheetLabel">SIMULASI CONTOH MITRA SWADAYA</p><p>Ringkasan untuk membantu bertanya kepada penyedia. Bukan penawaran atau keputusan otomatis.</p><div id="sheetContent"></div><p class="sheet-foot" id="sheetFoot">Satuan setara berasal dari nilai jual kotor, bukan laba atau jaminan kemampuan membayar. Periksa seluruh rincian tertulis dan izin penyedia.</p></section>
+    </main>
+    <footer><span>TIMBANG DULU · Versi 2.7.0</span><span>Profil selain sawit belum diuji di lapangan · Isian tidak dikirim ke server</span></footer>
+  </div>
+  <div class="mobile-summary" aria-live="polite"><span id="mobileSummary">Hasil sedang dihitung</span><button type="button" id="jumpResults">Lihat hasil</button></div>
+</body>
+</html>

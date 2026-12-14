@@ -1,0 +1,50 @@
+{
+  "project_id": "TIMBANG_DULU",
+  "source_date": "2026-12-14",
+  "sources": [
+    {
+      "archive": "timbang-dulu-wordpress-2.7.0.zip",
+      "sha256": "5f619144741e02313aba309e740b0b29e4f48b0c9da6dbea302e8d605419b094",
+      "content_sha256": {
+        "wordpress/wp-content/plugins/timbang-dulu/app/app.js": "ade1b5b91850396c6d466db7067096191167ad32ee4abc59fbafd9616acc5f23",
+        "wordpress/wp-content/plugins/timbang-dulu/app/icon-192.png": "39b49d8123d1f9217becd156bb74e57d252a10cdf804907514dc71f3bf34eeb4",
+        "wordpress/wp-content/plugins/timbang-dulu/app/icon-512.png": "965be75cef90a8a6286547a0a78d90cf65b84465fc2dc1d15425d93f9112760e",
+        "wordpress/wp-content/plugins/timbang-dulu/app/icon.svg": "4b13c3284f9ba1aaee11c9c1fe772cc0303da59e885b85145aab189f65cb86e6",
+        "wordpress/wp-content/plugins/timbang-dulu/app/index.html": "a099b572bad20f49d7d291c4149f3f0b800c4b606170807e2ad8481c5d42f4c6",
+        "wordpress/wp-content/plugins/timbang-dulu/app/manifest.json": "373e5e1525cb45369ec2feaa4c13b0f3d3e83041ee9a4fadf6d466663c04ab02",
+        "wordpress/wp-content/plugins/timbang-dulu/app/pwa.js": "849283dc2438a55659961a6f48b56ad8f5698a462b773d8dbd45fcc9b5621532",
+        "wordpress/wp-content/plugins/timbang-dulu/app/style.css": "7019b054c14d55d8fc35ce8c22c438576de57af6cea7d88ac894efda024ca16e",
+        "wordpress/wp-content/plugins/timbang-dulu/app/sw.js": "0819c794afe51abf8f3ccd223f40a5b06402174073e11ef22377b3ce4a8b20e9",
+        "wordpress/wp-content/plugins/timbang-dulu/assets/embed.js": "4018616300dbd5983d6a22d389276ba31bb386a1d14d9f8f31e6b02524efdb13",
+        "wordpress/wp-content/plugins/timbang-dulu/offline/TIMBANG_DULU_2_7_0_Offline_Satu_File.html": "dcd94ac3cf127e331eb134ded7145f80d5db769a8d1d40514cd6155f7cd9114f",
+        "wordpress/wp-content/plugins/timbang-dulu/readme.txt": "f650b0a0dc39dda16052dada37834a4e2c5e1add27af9c91d1301c1ba9e5c37c",
+        "wordpress/wp-content/plugins/timbang-dulu/timbang-dulu.php": "60506efa7214732d5264edc0c50ad66eea0d9b1df5e928a10195b15c9b4a240d"
+      }
+    },
+    {
+      "archive": "timbang-dulu-theme-1.3.1.zip",
+      "sha256": "988b5de8f86add495eca1509e0e2e925554cdc9677d00ae4f0209b956c8c54eb",
+      "content_sha256": {
+        "wordpress/wp-content/themes/timbang-dulu-theme/404.php": "f17c8b873efc049ad19e520f9a6c1f9d35700d0c92b4c3844f4170df79fb95b2",
+        "wordpress/wp-content/themes/timbang-dulu-theme/archive.php": "8a7c3bd7553480a90283be9fac38279e5894569c2a31ebbe8b5444e798564ed6",
+        "wordpress/wp-content/themes/timbang-dulu-theme/comments.php": "15fd2730130b6882a271f334cf3f5d0421cf31fcfa4a45e54c9c71fa46bcd49c",
+        "wordpress/wp-content/themes/timbang-dulu-theme/footer.php": "a8164e51335a73db90aae80f23f4074f731ad22ce3bd2334a9070d2b9a8bf9f0",
+        "wordpress/wp-content/themes/timbang-dulu-theme/front-page.php": "32e1e04f7a759e9b699c667542cd90d3cd3cd98b8d4170228ef6c512d8d1539b",
+        "wordpress/wp-content/themes/timbang-dulu-theme/functions.php": "1fe3652a726988f532f9379fb72c6e33039e5d7d03b2cb0e79feb3b7c9ffb1a3",
+        "wordpress/wp-content/themes/timbang-dulu-theme/header.php": "d89dd64d499614da6ef009f1a0641076c0a98d9ac3886f5885a286ea9a03c200",
+        "wordpress/wp-content/themes/timbang-dulu-theme/index.php": "b0f888ddff39977fe110ff00d483c06c5cd31e2537a8562ee323aa6528b5d803",
+        "wordpress/wp-content/themes/timbang-dulu-theme/page.php": "957d3dc62085b65e027a16e6b99d34c245722fec6119ecf0add375d77368f718",
+        "wordpress/wp-content/themes/timbang-dulu-theme/readme.txt": "f77e5669d37a2434d520874bfd4d48b4b872a910c9f4986cfb9c10bbab6a085d",
+        "wordpress/wp-content/themes/timbang-dulu-theme/screenshot.png": "fad4ba7c119e89ec2ad84870d9404080d155b76f2ba4cef80404aefa15b5536b",
+        "wordpress/wp-content/themes/timbang-dulu-theme/search.php": "c837ad247520fee39aac226bc68f865e34a4b51cb901af690b66d9cd06615b23",
+        "wordpress/wp-content/themes/timbang-dulu-theme/single.php": "4a63f579455f69c0d44a892819f9e31bd48918dd4eec91b905cb158a37c7afa8",
+        "wordpress/wp-content/themes/timbang-dulu-theme/style.css": "c6f50ef2b37b2a98190761a29381a75e25cfcc2967a4c103bf6ba806244be173"
+      }
+    },
+    {
+      "archive": "TIMBANG_DULU_2_7_0_Offline_Satu_File.html",
+      "sha256": "dcd94ac3cf127e331eb134ded7145f80d5db769a8d1d40514cd6155f7cd9114f",
+      "repository_copy": "wordpress/wp-content/plugins/timbang-dulu/offline/TIMBANG_DULU_2_7_0_Offline_Satu_File.html"
+    }
+  ]
+}
